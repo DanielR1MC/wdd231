@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knight's Path - Site Plan</title>
+    <meta name="description" content="Site plan for Knight's Path covering site goals, user scenarios, colors, typography, and layout ideas.">
+    <meta name="author" content="Daniel Reyes">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/siteplan.css">
+</head>
+<body>
+    <header>
+        <h1>Knight's Path — Site Plan</h1>
+        <p>Chess Openings and Strategy Center | WDD 231</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>1. Site Name</h2>
+            <p><strong>Knight's Path</strong></p>
+            <p>I went with Knight's Path because the knight moves differently than every other piece on the board, which matches how I want the site to teach openings—step by step with clear ideas instead of just memorizing long move orders</p>
+        </section>
+
+        <section>
+            <h2>2. Site Purpose</h2>
+            <p>The goal of Knight's Path is to give newer and intermediate players a simple place to learn chess openings and plans across three main pages (<em>index.html</em>, <em>openings.html</em>, and <em>training.html</em>), plus a confirmation page when someone sends the form</p>
+            <ul>
+                <li><strong>Home (index.html):</strong> walks through basic opening principles, highlights one featured opening, and shows openings the user saved as favorites.</li>
+                <li><strong>Openings (openings.html):</strong> pulls at least 15 openings and defenses from a local JSON file with category filters, a modal for main lines and plans, and <em>localStorage</em> to keep favorites saved</li>
+                <li><strong>Training (training.html):</strong> shares practical study habits, links to free games on Chess.com, and has a form to suggest openings or ask for study advice</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>3. Target Audience Scenarios</h2>
+            <ul>
+                <li>How can I pick up solid openings and defenses with clear plans without getting lost in heavy theory?</li>
+                <li>Where can I save openings I like to check later, get study ideas, or send a suggestion for an opening to add?</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>4. Color Schema</h2>
+            <p>Here is the palette I picked for this site plan and the rest of the project so the pages stay easy to read</p>
+            <div class="color-grid">
+                <div class="color-card">
+                    <div class="color-sample color-1"></div>
+                    <p><strong>#1e293b</strong> — Main dark slate for the header, footer, nav, and headings</p>
+                </div>
+                <div class="color-card">
+                    <div class="color-sample color-2"></div>
+                    <p><strong>#b45309</strong> — Warm amber/gold for borders, accents, and buttons</p>
+                </div>
+                <div class="color-card">
+                    <div class="color-sample color-3"></div>
+                    <p><strong>#f8fafc</strong> — Soft off-white page background next to plain white cards (<strong>#ffffff</strong>)</p>
+                </div>
+                <div class="color-card">
+                    <div class="color-sample color-4"></div>
+                    <p><strong>#334155</strong> — Dark gray for body text and bullet lists</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>5. Typography</h2>
+            <ul>
+                <li>
+                    <span class="font-1">Merriweather (Serif)</span> — Used on <em>h1</em>, <em>h2</em>, and <em>h3</em> so headings feel a bit like an old chess book
+                </li>
+                <li>
+                    Roboto (Sans-Serif) — Used on paragraphs, nav items, lists, and form labels so smaller text stays clean and easy to read on screens
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; Knight's Path | WDD 231</p>
+    </footer>
+</body>
+</html>
