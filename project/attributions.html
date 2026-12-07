@@ -11,6 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/attributions.css">
     <script type="module" src="scripts/main.js"></script>
 </head>
 <body>
@@ -29,48 +30,53 @@
         </nav>
     </header>
 
-    <main>
-        <section>
+    <main class="attributions-main">
+        <section class="attributions-header">
             <h1>Attributions</h1>
             <p>Below are the sources, tools, and references used to build and illustrate Knight's Path.</p>
         </section>
 
-        <section>
-            <h2>Typography</h2>
-            <ul>
-                <li>
-                    <strong>Merriweather and Roboto:</strong> Hosted via
-                    <a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts</a>.
-                </li>
-            </ul>
-        </section>
+        <div class="attributions-grid">
+            <section class="attribution-card">
+                <h2>Typography</h2>
+                <ul class="attribution-list">
+                    <li>
+                        <strong>Merriweather and Roboto:</strong> Hosted via
+                        <a href="https://fonts.google.com/" target="_blank" rel="noopener noreferrer">Google Fonts</a>.
+                    </li>
+                </ul>
+            </section>
 
-        <section>
-            <h2>Images and Board Positions</h2>
-            <ul>
-                <li>
-                    <strong>Hero Image (<code>images/hero-chess.webp</code>):</strong> Selected and converted to WebP for the home banner — <a href="https://unsplash.com/es/fotos/un-tablero-de-ajedrez-de-madera-con-piezas-de-ajedrez-en-blanco-y-negro-_GF3sgGkSB0">Hero image</a>
-                </li>
-                <li>
-                    <strong>Logo and Favicon (<code>images/logo.webp</code>, <code>images/favicon.ico</code>):</strong> Knight emblem prepared for Knight's Path — <a href="https://unsplash.com/es/fotos/caballeros-de-ajedrez-en-blanco-y-negro-7SjEuEF06Zw">Logo and favicon</a>
-                </li>
-                <li>
-                    <strong>Opening Positions (<code>images/openings/*.webp</code>):</strong> Chess opening and defense setups prepared for the catalog (including Ruy Lopez, Italian Game, Scotch Game, Four Knights, Queen's Gambit, London System, Colle-Zukertort System, English Opening, Alien Gambit, Magnus Gambit, Sicilian Defense, French Defense, Caro-Kann Defense, Pirc Defense, King's Indian Defense, Slav Defense, Nimzo-Indian Defense, and Scandinavian Defense) — <a href="https://www.chess.com/openings">Chess openings</a>
-                </li>
-            </ul>
-        </section>
+            <section class="attribution-card">
+                <h2>Images and Board Positions</h2>
+                <ul class="attribution-list">
+                    <li>
+                        <strong>Hero Image (<code>images/hero-chess.webp</code>):</strong> Selected and converted to WebP for the home banner —
+                        <a href="https://unsplash.com/es/fotos/un-tablero-de-ajedrez-de-madera-con-piezas-de-ajedrez-en-blanco-y-negro-_GF3sgGkSB0" target="_blank" rel="noopener noreferrer">Hero image</a>.
+                    </li>
+                    <li>
+                        <strong>Logo and Favicon (<code>images/logo.webp</code>, <code>images/favicon.ico</code>):</strong> Knight emblem prepared for Knight's Path —
+                        <a href="https://unsplash.com/es/fotos/caballeros-de-ajedrez-en-blanco-y-negro-7SjEuEF06Zw" target="_blank" rel="noopener noreferrer">Logo and favicon</a>.
+                    </li>
+                    <li>
+                        <strong>Opening Positions (<code>images/openings/*.webp</code>):</strong> Chess opening and defense setups prepared for the catalog (including Ruy Lopez, Italian Game, Scotch Game, Four Knights, Queen's Gambit, London System, Colle-Zukertort System, English Opening, Alien Gambit, Magnus Gambit, Sicilian Defense, French Defense, Caro-Kann Defense, Pirc Defense, King's Indian Defense, Slav Defense, Nimzo-Indian Defense, and Scandinavian Defense) —
+                        <a href="https://www.chess.com/openings" target="_blank" rel="noopener noreferrer">Chess openings</a>.
+                    </li>
+                </ul>
+            </section>
 
-        <section>
-            <h2>Chess Opening Reference and Optimization Tools</h2>
-            <ul>
-                <li>
-                    <strong>Opening Move Sequences and Strategic Concepts:</strong> Standard chess opening theory and practical middlegame plans compiled by Daniel Reyes.
-                </li>
-                <li>
-                    <strong>Image Compression and Format Conversion:</strong> Optimized to WebP with Squoosh for fast web loading.
-                </li>
-            </ul>
-        </section>
+            <section class="attribution-card">
+                <h2>Chess Opening Reference and Optimization Tools</h2>
+                <ul class="attribution-list">
+                    <li>
+                        <strong>Opening Move Sequences and Strategic Concepts:</strong> Standard chess opening theory and practical middlegame plans compiled by Daniel Reyes.
+                    </li>
+                    <li>
+                        <strong>Image Compression and Format Conversion:</strong> Optimized to WebP with Squoosh for fast web loading.
+                    </li>
+                </ul>
+            </section>
+        </div>
     </main>
 
     <footer>
@@ -79,7 +85,7 @@
             <div class="footer-links">
                 <a href="attributions.html">Attributions</a>
                 <a href="siteplan.html">Site Plan</a>
-                <a href="https://youtu.be/" target="_blank" rel="noopener">Project Demo Video</a>
+                <a href="https://youtu.be/" target="_blank" rel="noopener noreferrer">Project Demo Video</a>
             </div>
         </div>
     </footer>

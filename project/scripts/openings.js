@@ -86,8 +86,10 @@ function openOpeningModal(openingId) {
     if (modalFavBtn) {
         modalFavBtn.addEventListener("click", () => {
             toggleFavoriteId(opening.id);
+            const nowSaved = getFavoriteIds().includes(opening.id);
+            modalFavBtn.className = `${nowSaved ? "btn-saved" : "btn-outline"} modal-fav-btn`;
+            modalFavBtn.textContent = nowSaved ? "Saved in Favorites" : "Save to Favorites";
             renderCatalog();
-            openOpeningModal(opening.id);
         });
     }
 

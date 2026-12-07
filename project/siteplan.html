@@ -3,34 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Knight's Path - Site Plan</title>
+    <title>Knight's Path | Site Plan</title>
     <meta name="description" content="Site plan for Knight's Path covering site goals, user scenarios, colors, typography, and layout ideas.">
     <meta name="author" content="Daniel Reyes">
+    <link rel="icon" href="images/favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/base.css">
     <link rel="stylesheet" href="styles/siteplan.css">
+    <script type="module" src="scripts/main.js"></script>
 </head>
 <body>
     <header>
-        <h1>Knight's Path — Site Plan</h1>
-        <p>Chess Openings and Strategy Center | WDD 231</p>
+        <div class="header-bar">
+            <a href="index.html" class="brand">
+                <img src="images/logo.webp" alt="Knight's Path chess knight logo" width="42" height="42">
+                <span class="brand-name">KNIGHT'S PATH</span>
+            </a>
+            <button id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">&#9776;</button>
+        </div>
+        <nav id="primary-nav">
+            <a href="index.html">Home</a>
+            <a href="openings.html">Openings</a>
+            <a href="training.html">Training</a>
+        </nav>
     </header>
 
     <main>
+        <section class="siteplan-intro">
+            <h1>Knight's Path — Site Plan</h1>
+            <p>Chess Openings and Strategy Center | WDD 231</p>
+        </section>
+
         <section>
             <h2>1. Site Name</h2>
             <p><strong>Knight's Path</strong></p>
-            <p>I went with Knight's Path because the knight moves differently than every other piece on the board, which matches how I want the site to teach openings—step by step with clear ideas instead of just memorizing long move orders</p>
+            <p>I went with Knight's Path because the knight moves differently than every other piece on the board, which matches how I want the site to teach openings—step by step with clear ideas instead of just memorizing long move orders.</p>
         </section>
 
         <section>
             <h2>2. Site Purpose</h2>
-            <p>The goal of Knight's Path is to give newer and intermediate players a simple place to learn chess openings and plans across three main pages (<em>index.html</em>, <em>openings.html</em>, and <em>training.html</em>), plus a confirmation page when someone sends the form</p>
+            <p>The goal of Knight's Path is to give newer and intermediate players a simple place to learn chess openings and plans across three main pages (<em>index.html</em>, <em>openings.html</em>, and <em>training.html</em>), plus a confirmation page when someone sends the form.</p>
             <ul>
                 <li><strong>Home (index.html):</strong> walks through basic opening principles, highlights one featured opening, and shows openings the user saved as favorites.</li>
-                <li><strong>Openings (openings.html):</strong> pulls at least 15 openings and defenses from a local JSON file with category filters, a modal for main lines and plans, and <em>localStorage</em> to keep favorites saved</li>
-                <li><strong>Training (training.html):</strong> shares practical study habits, links to free games on Chess.com, and has a form to suggest openings or ask for study advice</li>
+                <li><strong>Openings (openings.html):</strong> pulls at least 15 openings and defenses from a local JSON file with category filters, a modal for main lines and plans, and <em>localStorage</em> to keep favorites saved.</li>
+                <li><strong>Training (training.html):</strong> shares practical study habits, links to free games on Chess.com, and has a form to suggest openings or ask for study advice.</li>
             </ul>
         </section>
 
@@ -44,7 +62,7 @@
 
         <section>
             <h2>4. Color Schema</h2>
-            <p>Here is the palette I picked for this site plan and the rest of the project so the pages stay easy to read</p>
+            <p>Here is the palette I picked for this site plan and the rest of the project so the pages stay easy to read:</p>
             <div class="color-grid">
                 <div class="color-card">
                     <div class="color-sample color-1"></div>
@@ -79,7 +97,7 @@
 
         <section>
             <h2>6. Wireframe</h2>
-            <p>Home page (<em>index.html</em>) layout plan for mobile and wider desktop screens</p>
+            <p>Home page (<em>index.html</em>) layout plan for mobile and wider desktop screens:</p>
             <div class="wireframe-grid">
                 <figure class="wireframe-box">
                     <img src="images/smaller_wireframe.jpg" alt="Mobile wireframe sketch for Knight's Path home page" loading="lazy">
@@ -95,7 +113,14 @@
     </main>
 
     <footer>
-        <p>&copy; 2026 Daniel Reyes | Knight's Path | WDD 231</p>
+        <div class="footer-content">
+            <p>&copy; <span id="current-year"></span> Daniel Reyes | Knight's Path | WDD 231</p>
+            <div class="footer-links">
+                <a href="attributions.html">Attributions</a>
+                <a href="siteplan.html">Site Plan</a>
+                <a href="https://youtu.be/" target="_blank" rel="noopener noreferrer">Project Demo Video</a>
+            </div>
+        </div>
     </footer>
 </body>
 </html>

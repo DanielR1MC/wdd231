@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training Plan Confirmed | Knight's Path</title>
+    <meta name="description" content="Summary of your submitted Knight's Path chess opening training routine.">
+    <meta name="author" content="Daniel Reyes">
+    <link rel="icon" href="images/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/training.css">
+    <script type="module" src="scripts/main.js"></script>
+    <script type="module" src="scripts/confirmation.js"></script>
+</head>
+<body>
+    <header>
+        <div class="header-bar">
+            <a href="index.html" class="brand">
+                <img src="images/logo.webp" alt="Knight's Path chess knight logo" width="42" height="42">
+                <span class="brand-name">KNIGHT'S PATH</span>
+            </a>
+            <button id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">&#9776;</button>
+        </div>
+        <nav id="primary-nav">
+            <a href="index.html">Home</a>
+            <a href="openings.html">Openings</a>
+            <a href="training.html" class="active">Training</a>
+        </nav>
+    </header>
+
+    <main class="confirmation-main">
+        <h1 class="confirmation-title">Thank You for Your Plan</h1>
+
+        <section class="summary-card" aria-live="polite">
+            <h2>Training Plan Summary</h2>
+            <p class="summary-intro">We recorded your training preferences. Here is a summary of the details submitted:</p>
+
+            <dl id="confirmation-details" class="summary-list">
+                <div class="summary-row">
+                    <dt>Status</dt>
+                    <dd>Loading your submitted details...</dd>
+                </div>
+            </dl>
+
+            <div class="confirmation-actions">
+                <a href="openings.html" class="btn">Review Opening in Catalog</a>
+                <a href="training.html" class="btn-outline">Edit or Create Another Plan</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; <span id="current-year"></span> Daniel Reyes | Knight's Path | WDD 231</p>
+            <div class="footer-links">
+                <a href="attributions.html">Attributions</a>
+                <a href="siteplan.html">Site Plan</a>
+                <a href="https://youtu.be/" target="_blank" rel="noopener noreferrer">Project Demo Video</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

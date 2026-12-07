@@ -20,22 +20,9 @@ body {
     line-height: 1.6;
 }
 
-header {
-    background-color: var(--main-color);
-    color: var(--card-color);
-    padding: 2rem 1rem;
-    text-align: center;
-}
-
 h1, h2, h3 {
     font-family: "Merriweather", serif;
     color: var(--main-color);
-}
-
-header h1 {
-    color: var(--card-color);
-    font-size: 1.85rem;
-    margin-bottom: 0.4rem;
 }
 
 main {
@@ -146,13 +133,4 @@ ul {
     font-weight: 700;
     font-size: 1rem;
     color: var(--main-color);
-}
-
-footer {
-    background-color: var(--main-color);
-    color: var(--card-color);
-    text-align: center;
-    padding: 1.25rem 1rem;
-    margin-top: 1rem;
-    font-size: 0.9rem;
 }

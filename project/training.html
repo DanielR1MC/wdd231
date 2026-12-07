@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training &amp; Study Plan | Knight's Path</title>
+    <meta name="description" content="Build a practical chess opening study routine, review saved repertoire lines, and generate a personalized training plan.">
+    <meta name="author" content="Daniel Reyes">
+    <meta property="og:title" content="Training &amp; Study Plan | Knight's Path">
+    <meta property="og:description" content="Create a structured chess opening training plan focused on real strategic ideas.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="images/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/training.css">
+    <script type="module" src="scripts/main.js"></script>
+    <script type="module" src="scripts/training.js"></script>
+</head>
+<body>
+    <header>
+        <div class="header-bar">
+            <a href="index.html" class="brand">
+                <img src="images/logo.webp" alt="Knight's Path chess knight logo" width="42" height="42">
+                <span class="brand-name">KNIGHT'S PATH</span>
+            </a>
+            <button id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">&#9776;</button>
+        </div>
+        <nav id="primary-nav">
+            <a href="index.html">Home</a>
+            <a href="openings.html">Openings</a>
+            <a href="training.html" class="active">Training</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="training-header">
+            <h1>Opening Training &amp; Study Plan</h1>
+            <p>Turn opening theory into real board habits. Review the three-step study method and build a focused weekly training plan.</p>
+        </section>
+
+        <section class="routine-grid" aria-label="Three-step study routine">
+            <article class="routine-card">
+                <span class="step-badge">Step 1</span>
+                <h2>Learn the Pawn Structure</h2>
+                <p>Identify where your pawns belong and which central breaks (like c4, d4, e4, or c5) drive your middlegame plan.</p>
+            </article>
+
+            <article class="routine-card">
+                <span class="step-badge">Step 2</span>
+                <h2>Place Pieces with Purpose</h2>
+                <p>Focus on ideal squares for your knights, bishops, and rooks over the first 6 to 8 moves instead of memorizing sidelines.</p>
+            </article>
+
+            <article class="routine-card">
+                <span class="step-badge">Step 3</span>
+                <h2>Review Model Games</h2>
+                <p>Play rapid games with your chosen line, then compare your moves against one or two classic master games in that structure.</p>
+            </article>
+        </section>
+
+        <div class="training-layout">
+            <section class="form-panel">
+                <h2>Create Your Training Plan</h2>
+                <p class="panel-intro">Fill out the details below to generate your custom opening study summary.</p>
+
+                <form method="get" action="confirmation.html" class="training-form" id="training-form">
+                    <div class="form-field">
+                        <label for="player-name">Full Name *</label>
+                        <input type="text" id="player-name" name="playerName" required autocomplete="name" placeholder="e.g. Daniel Reyes">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="player-email">Email Address *</label>
+                        <input type="email" id="player-email" name="playerEmail" required autocomplete="email" placeholder="you@example.com">
+                    </div>
+
+                    <div class="form-row-two">
+                        <div class="form-field">
+                            <label for="skill-level">Current Level *</label>
+                            <select id="skill-level" name="skillLevel" required>
+                                <option value="" disabled selected>Select your level</option>
+                                <option value="Beginner (Under 1000)">Beginner (Under 1000)</option>
+                                <option value="Developing (1000 - 1400)">Developing (1000 - 1400)</option>
+                                <option value="Intermediate (1400 - 1800)">Intermediate (1400 - 1800)</option>
+                                <option value="Advanced (1800+)">Advanced (1800+)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="daily-minutes">Daily Study Time *</label>
+                            <select id="daily-minutes" name="dailyMinutes" required>
+                                <option value="15 minutes">15 minutes / day</option>
+                                <option value="30 minutes" selected>30 minutes / day</option>
+                                <option value="45 minutes">45 minutes / day</option>
+                                <option value="60 minutes">60 minutes / day</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="primary-opening">Primary Opening to Train *</label>
+                        <select id="primary-opening" name="primaryOpening" required>
+                            <option value="">Loading openings...</option>
+                        </select>
+                    </div>
+
+                    <fieldset class="focus-fieldset">
+                        <legend>Training Focus *</legend>
+                        <label class="radio-option">
+                            <input type="radio" name="trainingFocus" value="Core Ideas & Pawn Structures" checked required>
+                            <span>Core Ideas &amp; Pawn Structures</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="trainingFocus" value="Main Line Move Order">
+                            <span>Main Line Move Order</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="trainingFocus" value="Tactical Traps & Sharp Gambits">
+                            <span>Tactical Traps &amp; Sharp Gambits</span>
+                        </label>
+                    </fieldset>
+
+                    <div class="form-field">
+                        <label for="study-notes">Goals or Specific Questions</label>
+                        <textarea id="study-notes" name="studyNotes" rows="4" placeholder="Write any specific variation, trouble spot, or tournament goal you want to focus on..."></textarea>
+                    </div>
+
+                    <input type="hidden" id="submitted-at" name="submittedAt">
+
+                    <button type="submit" class="btn submit-btn">Generate Study Plan</button>
+                </form>
+            </section>
+
+            <aside class="repertoire-panel">
+                <h2>Your Saved Repertoire</h2>
+                <p class="panel-intro">Openings you bookmarked in the catalog appear here so you can pick one for your study plan.</p>
+                <div id="saved-repertoire-list" class="repertoire-list">
+                    <p>Loading saved openings...</p>
+                </div>
+                <a href="openings.html" class="btn-outline repertoire-link">Browse Full Catalog</a>
+            </aside>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; <span id="current-year"></span> Daniel Reyes | Knight's Path | WDD 231</p>
+            <div class="footer-links">
+                <a href="attributions.html">Attributions</a>
+                <a href="siteplan.html">Site Plan</a>
+                <a href="https://youtu.be/" target="_blank" rel="noopener noreferrer">Project Demo Video</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
