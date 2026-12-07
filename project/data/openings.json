@@ -89,13 +89,13 @@
   },
   {
     "id": "alien-gambit",
-    "name": "Alien Gambit",
+    "name": "Caro-Kann Defense: Alien Gambit",
     "side": "White",
-    "category": "Open Game",
+    "category": "Semi-Open",
     "difficulty": "Difficult",
-    "moves": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nxd5 6. Nxf7",
-    "summary": "An aggressive knight sacrifice on f7 meant to drag Black's king into the open right out of the opening.",
-    "plan": "Bring queen and minor pieces into the attack fast and punish any hesitation before Black consolidates.",
+    "moves": "1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nf6 5. Ng5 h6 6. Nxf7",
+    "summary": "A sharp, high-risk knight sacrifice against the Caro-Kann aimed at exposing Black's king and creating an immediate attacking initiative.",
+    "plan": "Bring pieces rapidly into the attack, open lines around Black's king, and keep pressure before Black consolidates the extra piece.",
     "image": "images/openings/alien-gambit.webp"
   },
   {
