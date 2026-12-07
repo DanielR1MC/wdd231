@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Openings Catalog | Knight's Path</title>
+    <meta name="description" content="Explore practical chess openings and defenses with filters, strategic plans, main lines, and saved favorites.">
+    <meta name="author" content="Daniel Reyes">
+    <meta property="og:title" content="Openings Catalog | Knight's Path">
+    <meta property="og:description" content="Filter chess openings and defenses, inspect strategic plans in a modal, and save favorites.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="images/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/openings.css">
+    <script type="module" src="scripts/main.js"></script>
+    <script type="module" src="scripts/openings.js"></script>
+</head>
+<body>
+    <header>
+        <div class="header-bar">
+            <a href="index.html" class="brand">
+                <img src="images/logo.webp" alt="Knight's Path chess knight logo" width="42" height="42">
+                <span class="brand-name">KNIGHT'S PATH</span>
+            </a>
+            <button id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">&#9776;</button>
+        </div>
+        <nav id="primary-nav">
+            <a href="index.html">Home</a>
+            <a href="openings.html" class="active">Openings</a>
+            <a href="training.html">Training</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="catalog-header">
+            <h1>Openings &amp; Defenses Catalog</h1>
+            <p>Filter by side, opening type, or difficulty, save your favorite lines, and open any card to review its strategic plan.</p>
+        </section>
+
+        <section class="filters-panel" aria-label="Filter openings">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <span class="filter-label">Side:</span>
+                    <div class="side-buttons" role="group" aria-label="Filter by side">
+                        <button type="button" class="filter-btn active" data-side="All">All</button>
+                        <button type="button" class="filter-btn" data-side="White">White</button>
+                        <button type="button" class="filter-btn" data-side="Black">Black</button>
+                    </div>
+                </div>
+
+                <div class="filter-field">
+                    <label for="category-select">Category</label>
+                    <select id="category-select">
+                        <option value="All">All Categories</option>
+                        <option value="Open Game">Open Game</option>
+                        <option value="Semi-Open">Semi-Open</option>
+                        <option value="Closed Game">Closed Game</option>
+                        <option value="System">System</option>
+                        <option value="Flank">Flank</option>
+                        <option value="Hypermodern">Hypermodern</option>
+                    </select>
+                </div>
+
+                <div class="filter-field">
+                    <label for="difficulty-select">Level</label>
+                    <select id="difficulty-select">
+                        <option value="All">All Levels</option>
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Difficult">Difficult</option>
+                    </select>
+                </div>
+
+                <div class="filter-field search-field">
+                    <label for="search-input">Search</label>
+                    <input type="search" id="search-input" placeholder="e.g. Sicilian, d4, London...">
+                </div>
+            </div>
+
+            <div class="catalog-summary">
+                <p id="results-count">Loading openings...</p>
+                <button type="button" id="reset-filters-btn" class="btn-outline">Reset Filters</button>
+            </div>
+        </section>
+
+        <section aria-label="Openings list">
+            <div id="openings-grid" class="openings-grid">
+                <p>Loading openings catalog...</p>
+            </div>
+        </section>
+
+        <dialog id="opening-modal" class="opening-dialog" aria-labelledby="modal-title">
+            <div class="dialog-inner">
+                <div class="dialog-header">
+                    <h2 id="modal-title">Opening Details</h2>
+                    <button type="button" id="close-modal-btn" class="close-btn" aria-label="Close modal">&times;</button>
+                </div>
+                <div id="modal-body" class="dialog-body"></div>
+            </div>
+        </dialog>
+
+        <dialog id="board-modal" class="board-dialog" aria-labelledby="board-modal-title">
+            <div class="board-dialog-inner">
+                <div class="dialog-header">
+                    <h2 id="board-modal-title">Full Board</h2>
+                    <button type="button" id="close-board-btn" class="close-btn" aria-label="Close board view">&times;</button>
+                </div>
+                <div class="board-dialog-body">
+                    <img id="board-modal-img" src="" alt="" width="400" height="400">
+                    <p id="board-modal-moves" class="opening-moves"></p>
+                </div>
+            </div>
+        </dialog>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; <span id="current-year"></span> Daniel Reyes | Knight's Path | WDD 231</p>
+            <div class="footer-links">
+                <a href="attributions.html">Attributions</a>
+                <a href="siteplan.html">Site Plan</a>
+                <a href="https://youtu.be/" target="_blank" rel="noopener">Project Demo Video</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
