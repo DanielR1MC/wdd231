@@ -1,34 +1,5 @@
-:root {
-    --main-color: #1e293b;
-    --text-color: #334155;
-    --bg-color: #f8fafc;
-    --card-color: #ffffff;
-    --accent-color: #b45309;
-    --border-color: #cbd5e1;
-}
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    font-family: "Roboto", sans-serif;
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    line-height: 1.6;
-}
-
-h1, h2, h3 {
-    font-family: "Merriweather", serif;
-    color: var(--main-color);
-}
-
 main {
     max-width: 960px;
-    margin: 0 auto;
-    padding: 1.5rem 1rem;
     display: flex;
     flex-direction: column;
     gap: 1.5rem;

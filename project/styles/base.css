@@ -55,8 +55,8 @@ header {
 }
 
 .brand img {
-    width: 44px;
-    height: 60px;
+    width: 42px;
+    height: 42px;
     border-radius: 6px;
     object-fit: cover;
     border: 1px solid var(--accent-color);
