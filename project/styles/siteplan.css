@@ -1,4 +1,4 @@
-main {
+.siteplan-main {
     max-width: 960px;
     display: flex;
     flex-direction: column;
@@ -104,4 +104,4 @@ ul {
     font-weight: 700;
     font-size: 1rem;
     color: var(--main-color);
-}
+}   
