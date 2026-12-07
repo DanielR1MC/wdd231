@@ -1,0 +1,178 @@
+[
+  {
+    "id": "ruy-lopez",
+    "name": "Ruy Lopez (Spanish Opening)",
+    "side": "White",
+    "category": "Open Game",
+    "difficulty": "Intermediate",
+    "moves": "1. e4 e5 2. Nf3 Nc6 3. Bb5",
+    "summary": "A classic opening that pressures Black's e5 pawn indirectly and builds long-term central control.",
+    "plan": "Complete kingside development, castle early, and decide between playing c3 with d4 or shifting pieces toward the kingside.",
+    "image": "images/ruy-lopez.webp"
+  },
+  {
+    "id": "italian-game",
+    "name": "Italian Game (Giuoco Piano)",
+    "side": "White",
+    "category": "Open Game",
+    "difficulty": "Beginner",
+    "moves": "1. e4 e5 2. Nf3 Nc6 3. Bc4",
+    "summary": "Direct and flexible development targeting the f7 square while keeping central options open.",
+    "plan": "Develop the light-squared bishop, castle safely, and support a central break with d3 and d4 or c3 and d4.",
+    "image": "images/italian-game.webp"
+  },
+  {
+    "id": "scotch-game",
+    "name": "Scotch Game",
+    "side": "White",
+    "category": "Open Game",
+    "difficulty": "Beginner",
+    "moves": "1. e4 e5 2. Nf3 Nc6 3. d4",
+    "summary": "An immediate central strike that opens lines early and avoids heavy memorization.",
+    "plan": "Recapture in the center with a knight or queen, develop remaining pieces fast, and push for open files.",
+    "image": "images/scotch-game.webp"
+  },
+  {
+    "id": "four-knights",
+    "name": "Four Knights Game",
+    "side": "White",
+    "category": "Open Game",
+    "difficulty": "Beginner",
+    "moves": "1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6",
+    "summary": "Symmetrical, clean development that helps newer players practice core opening habits.",
+    "plan": "Develop both bishops, castle early, and fight for control of the center without rushing into sharp tactics.",
+    "image": "images/four-knights.webp"
+  },
+  {
+    "id": "queens-gambit",
+    "name": "Queen's Gambit",
+    "side": "White",
+    "category": "Closed Game",
+    "difficulty": "Beginner",
+    "moves": "1. d4 d5 2. c4",
+    "summary": "Offers a flank pawn to distract Black's d5 pawn and gain a lasting presence in the center.",
+    "plan": "Regain the c4 pawn if captured or build a strong pawn center with e3, Nc3, and Nf3.",
+    "image": "images/queens-gambit.webp"
+  },
+  {
+    "id": "london-system",
+    "name": "London System",
+    "side": "White",
+    "category": "System",
+    "difficulty": "Beginner",
+    "moves": "1. d4 d5 2. Bf4",
+    "summary": "A steady setup where White brings out the dark-squared bishop before playing e3 and c3.",
+    "plan": "Build the d4-e3-c3 pawn triangle, castle kingside, and launch attacks along the h-file or center.",
+    "image": "images/london-system.webp"
+  },
+  {
+    "id": "colle-system",
+    "name": "Colle-Zukertort System",
+    "side": "White",
+    "category": "System",
+    "difficulty": "Beginner",
+    "moves": "1. d4 d5 2. Nf3 Nf6 3. e3",
+    "summary": "A structured, low-theory approach focused on a solid pawn base and a kingside push.",
+    "plan": "Play c3, Nbd2, and Bd3, castle early, and prepare e4 to open lines against Black's king.",
+    "image": "images/colle-system.webp"
+  },
+  {
+    "id": "english-opening",
+    "name": "English Opening",
+    "side": "White",
+    "category": "Flank",
+    "difficulty": "Intermediate",
+    "moves": "1. c4",
+    "summary": "Controls the d5 square from the wing and often transposes into flexible middlegame structures.",
+    "plan": "Fianchetto the kingside bishop or develop knights naturally and expand on the queenside.",
+    "image": "images/english-opening.webp"
+  },
+  {
+    "id": "sicilian-defense",
+    "name": "Sicilian Defense",
+    "side": "Black",
+    "category": "Semi-Open",
+    "difficulty": "Intermediate",
+    "moves": "1. e4 c5",
+    "summary": "Black fights asymmetrically for the center right away instead of matching White's e4 pawn.",
+    "plan": "Develop knights and pawns for queenside counterplay along the c-file while keeping the king safe.",
+    "image": "images/sicilian-defense.webp"
+  },
+  {
+    "id": "french-defense",
+    "name": "French Defense",
+    "side": "Black",
+    "category": "Semi-Open",
+    "difficulty": "Beginner",
+    "moves": "1. e4 e6 2. d4 d5",
+    "summary": "Creates a sturdy pawn chain and challenges White's center with timely pawn breaks.",
+    "plan": "Undermine White's center with c5 or f6 and trade off the light-squared bishop when practical.",
+    "image": "images/french-defense.webp"
+  },
+  {
+    "id": "caro-kann",
+    "name": "Caro-Kann Defense",
+    "side": "Black",
+    "category": "Semi-Open",
+    "difficulty": "Beginner",
+    "moves": "1. e4 c6 2. d4 d5",
+    "summary": "Reliable defense that supports d5 cleanly while keeping Black's light-squared bishop outside the pawn chain.",
+    "plan": "Develop the light-squared bishop to f5 or g4, play e6, and challenge the center with c5.",
+    "image": "images/caro-kann.webp"
+  },
+  {
+    "id": "pirc-defense",
+    "name": "Pirc Defense",
+    "side": "Black",
+    "category": "Semi-Open",
+    "difficulty": "Intermediate",
+    "moves": "1. e4 d6 2. d4 Nf6",
+    "summary": "Allows White to build a big center first so Black can undermine it later with counter-strikes.",
+    "plan": "Fianchetto the dark-squared bishop on g7, castle early, and break with c5 or e5.",
+    "image": "images/pirc-defense.webp"
+  },
+  {
+    "id": "kings-indian-defense",
+    "name": "King's Indian Defense",
+    "side": "Black",
+    "category": "Hypermodern",
+    "difficulty": "Intermediate",
+    "moves": "1. d4 Nf6 2. c4 g6",
+    "summary": "Dynamic defense where Black fianchettoes on g7 and aims for a kingside pawn storm.",
+    "plan": "Castle kingside, play e5, and push pawns on the kingside while White looks for queenside play.",
+    "image": "images/kings-indian.webp"
+  },
+  {
+    "id": "slav-defense",
+    "name": "Slav Defense",
+    "side": "Black",
+    "category": "Closed Game",
+    "difficulty": "Intermediate",
+    "moves": "1. d4 d5 2. c4 c6",
+    "summary": "Solidly supports d5 with a pawn while keeping the c8 bishop free to enter the game.",
+    "plan": "Complete minor piece development, play dxc4 or e6 when timed well, and maintain structural solidity.",
+    "image": "images/slav-defense.webp"
+  },
+  {
+    "id": "nimzo-indian",
+    "name": "Nimzo-Indian Defense",
+    "side": "Black",
+    "category": "Hypermodern",
+    "difficulty": "Intermediate",
+    "moves": "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4",
+    "summary": "Pins White's c3 knight early to restrain e4 and create structural imbalances.",
+    "plan": "Castle quickly, challenge White's center with c5 or d5, and play on dark squares or pawn weaknesses.",
+    "image": "images/nimzo-indian.webp"
+  },
+  {
+    "id": "scandinavian-defense",
+    "name": "Scandinavian Defense",
+    "side": "Black",
+    "category": "Semi-Open",
+    "difficulty": "Beginner",
+    "moves": "1. e4 d5 2. exd5 Qxd5",
+    "summary": "Directly confronts White's e4 pawn on move one and leads to clear, straightforward structures.",
+    "plan": "Retreat the queen safely to a5 or d8, develop pieces rapidly, and contest the d-file.",
+    "image": "images/scandinavian.webp"
+  }
+]

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knight's Path | Chess Openings &amp; Strategy Center</title>
+    <meta name="description" content="Learn practical chess openings, core opening principles, and clear strategic plans without getting lost in endless theory.">
+    <meta name="author" content="Daniel Reyes">
+    <meta property="og:title" content="Knight's Path | Chess Openings &amp; Strategy Center">
+    <meta property="og:description" content="Practical chess openings, main lines, strategic plans, and study guidance.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="images/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/home.css">
+    <script type="module" src="scripts/main.js"></script>
+    <script type="module" src="scripts/home.js"></script>
+</head>
+<body>
+    <header>
+        <div class="header-bar">
+            <a href="index.html" class="brand">
+                <img src="images/logo.webp" alt="Knight's Path chess knight logo" width="42" height="42">
+                <span class="brand-name">KNIGHT'S PATH</span>
+            </a>
+            <button id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">&#9776;</button>
+        </div>
+        <nav id="primary-nav">
+            <a href="index.html" class="active">Home</a>
+            <a href="openings.html">Openings</a>
+            <a href="training.html">Training</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-media">
+                <img src="images/hero-chess.webp" alt="Wooden chess pieces set up on a board ready for the opening phase" width="640" height="400">
+            </div>
+            <div class="hero-copy">
+                <h1>Master Practical Chess Openings</h1>
+                <p>Focus on clear ideas, solid piece development, and repeatable plans instead of memorizing twenty moves of engine theory.</p>
+                <a href="openings.html" class="btn">Explore Openings</a>
+            </div>
+        </section>
+
+        <div class="home-middle-grid">
+            <section class="info-panel">
+                <h2>Core Opening Principles</h2>
+                <ul class="principles-list">
+                    <li>
+                        <strong>Control the Center:</strong> Stake a claim on d4, e4, d5, and e5 early so your pieces have room to maneuver.
+                    </li>
+                    <li>
+                        <strong>Develop Minor Pieces Quickly:</strong> Bring knights and bishops into active squares before launching premature attacks.
+                    </li>
+                    <li>
+                        <strong>Castle Early for King Safety:</strong> Tuck your king away and connect your rooks so they can join the middlegame.
+                    </li>
+                </ul>
+            </section>
+
+            <section class="info-panel" id="featured-panel">
+                <h2>Featured Opening</h2>
+                <div id="featured-opening" class="featured-box">
+                    <p>Loading featured opening...</p>
+                </div>
+            </section>
+        </div>
+
+        <section class="favorites-section">
+            <div class="favorites-header">
+                <h2>Saved Favorites</h2>
+                <a href="openings.html" class="text-link">Manage in Catalog &rarr;</a>
+            </div>
+            <div id="favorites-grid" class="favorites-grid">
+                <p class="empty-msg">You haven't saved any favorite openings yet. Visit the catalog to bookmark lines you want to review.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; <span id="current-year"></span> Daniel Reyes | Knight's Path | WDD 231</p>
+            <div class="footer-links">
+                <a href="attributions.html">Attributions</a>
+                <a href="siteplan.html">Site Plan</a>
+                <a href="https://youtu.be/" target="_blank" rel="noopener">Project Demo Video</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
