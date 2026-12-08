@@ -6,8 +6,8 @@
     "category": "Open Game",
     "difficulty": "Intermediate",
     "moves": "1. e4 e5 2. Nf3 Nc6 3. Bb5",
-    "summary": "A classic opening that pressures Black's e5 pawn indirectly and builds long-term central control.",
-    "plan": "Complete kingside development, castle early, and decide between playing c3 with d4 or shifting pieces toward the kingside.",
+    "summary": "Early pin on the c6 knight that puts indirect pressure on Black's e5 pawn without trading right away and keeps central plans flexible.",
+    "plan": "Castle kingside early, back up e4 with Re1 or Nbd2, and prepare c3 with d4 or reroute the bishop toward a4, c2, or b3 depending on Black's setup.",
     "image": "images/openings/ruy-lopez.webp"
   },
   {
@@ -17,8 +17,8 @@
     "category": "Open Game",
     "difficulty": "Beginner",
     "moves": "1. e4 e5 2. Nf3 Nc6 3. Bc4",
-    "summary": "Direct and flexible development targeting the f7 square while keeping central options open.",
-    "plan": "Develop the light-squared bishop, castle safely, and support a central break with d3 and d4 or c3 and d4.",
+    "summary": "Quick, direct development aimed at the f7 square while leaving several ways open to build the center and bring out the remaining pieces.",
+    "plan": "Castle kingside, support the center with d3 and Nc3 or set up c3 and d4, looking for activity in the center and toward the kingside.",
     "image": "images/openings/italian-game.webp"
   },
   {
@@ -28,8 +28,8 @@
     "category": "Open Game",
     "difficulty": "Beginner",
     "moves": "1. e4 e5 2. Nf3 Nc6 3. d4",
-    "summary": "An immediate central strike that opens lines early and avoids heavy memorization.",
-    "plan": "Recapture in the center with a knight or queen, develop remaining pieces fast, and push for open files.",
+    "summary": "Immediate central strike on move three that opens files and diagonals early without needing long memorized lines.",
+    "plan": "Recapture on d4 with a knight or queen, develop the rest of the pieces to active squares, and use the open center to press for initiative.",
     "image": "images/openings/scotch-game.webp"
   },
   {
@@ -39,8 +39,8 @@
     "category": "Open Game",
     "difficulty": "Beginner",
     "moves": "1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6",
-    "summary": "Symmetrical, clean development that helps newer players practice core opening habits.",
-    "plan": "Develop both bishops, castle early, and fight for control of the center without rushing into sharp tactics.",
+    "summary": "Symmetrical, orderly development where both sides bring out their knights before settling the center, good for building solid opening habits.",
+    "plan": "Develop both bishops, castle kingside, and look for a clean moment to break in the center without walking into early tactics.",
     "image": "images/openings/four-knights.webp"
   },
   {
@@ -50,8 +50,8 @@
     "category": "Closed Game",
     "difficulty": "Beginner",
     "moves": "1. d4 d5 2. c4",
-    "summary": "Offers a flank pawn to distract Black's d5 pawn and gain a lasting presence in the center.",
-    "plan": "Regain the c4 pawn if captured or build a strong pawn center with e3, Nc3, and Nf3.",
+    "summary": "Temporary flank pawn offer meant to pull Black's d5 pawn off its post and claim stronger central control and space.",
+    "plan": "Win back the c4 pawn if Black takes it or build a firm center with e3, Nc3, and Nf3 while preparing a break with e4 or c4.",
     "image": "images/openings/queens-gambit.webp"
   },
   {
@@ -61,8 +61,8 @@
     "category": "System",
     "difficulty": "Beginner",
     "moves": "1. d4 d5 2. Bf4",
-    "summary": "A steady setup where White brings out the dark-squared bishop before playing e3 and c3.",
-    "plan": "Build the d4-e3-c3 pawn triangle, castle kingside, and launch attacks along the h-file or center.",
+    "summary": "Steady setup where White brings out the dark-squared bishop to f4 first before building the pawn structure with e3 and c3.",
+    "plan": "Finish the d4-e3-c3 triangle, develop the knight to d2 or c3, castle kingside, and look for an e4 break or play along the h-file.",
     "image": "images/openings/london-system.webp"
   },
   {
@@ -72,8 +72,8 @@
     "category": "System",
     "difficulty": "Beginner",
     "moves": "1. d4 d5 2. Nf3 Nf6 3. e3",
-    "summary": "A structured, low-theory approach focused on a solid pawn base and a kingside push.",
-    "plan": "Play c3, Nbd2, and Bd3, castle early, and prepare e4 to open lines against Black's king.",
+    "summary": "Structured, low-theory approach built around a solid pawn base and a kingside push once the pieces are coordinated.",
+    "plan": "Play c3, Nbd2, and Bd3 eyeing h7, castle kingside, and prepare e4 to open lines when the pieces are ready.",
     "image": "images/openings/colle-system.webp"
   },
   {
@@ -83,8 +83,8 @@
     "category": "Flank",
     "difficulty": "Intermediate",
     "moves": "1. c4",
-    "summary": "Controls the d5 square from the wing and often transposes into flexible middlegame structures.",
-    "plan": "Fianchetto the kingside bishop or develop knights naturally and expand on the queenside.",
+    "summary": "Controls d5 from the flank and often leads to flexible structures that can transpose into closed or flank setups.",
+    "plan": "Fianchetto the kingside bishop on g2 or develop the knights naturally and expand with b4 and a4 on the queenside.",
     "image": "images/openings/english-opening.webp"
   },
   {
@@ -94,8 +94,8 @@
     "category": "Semi-Open",
     "difficulty": "Difficult",
     "moves": "1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nf6 5. Ng5 h6 6. Nxf7",
-    "summary": "A sharp, high-risk knight sacrifice against the Caro-Kann aimed at exposing Black's king and creating an immediate attacking initiative.",
-    "plan": "Bring pieces rapidly into the attack, open lines around Black's king, and keep pressure before Black consolidates the extra piece.",
+    "summary": "Sharp, high-risk knight sacrifice against the Caro-Kann aimed at leaving Black's king exposed and seizing an early attacking initiative.",
+    "plan": "Bring attacking pieces out without losing time, open lines near Black's king with moves like Qh5 or Ne5, and keep up pressure before Black consolidates.",
     "image": "images/openings/alien-gambit.webp"
   },
   {
@@ -105,8 +105,8 @@
     "category": "Flank",
     "difficulty": "Difficult",
     "moves": "1. e4 c5 2. b4",
-    "summary": "A cheeky wing gambit against the Sicilian that sacrifices a flank pawn to throw off prepared lines.",
-    "plan": "Open the queenside, activate pieces quickly, and create messy tactical problems where pure calculation decides.",
+    "summary": "Aggressive wing gambit against the Sicilian that gives up a pawn on b4 to steer Black out of standard lines and complicate the game.",
+    "plan": "Open the queenside, activate bishops and rooks quickly, and create concrete tactical problems where accurate calculation matters most.",
     "image": "images/openings/magnus-gambit.webp"
   },
   {
@@ -116,8 +116,8 @@
     "category": "Semi-Open",
     "difficulty": "Difficult",
     "moves": "1. e4 c5",
-    "summary": "Black fights asymmetrically for the center right away instead of matching White's e4 pawn.",
-    "plan": "Develop knights and pawns for queenside counterplay along the c-file while keeping the king safe.",
+    "summary": "Asymmetrical, fighting response to 1.e4 that contests the center from the side instead of mirroring White's e4 pawn.",
+    "plan": "Develop knights and pawns for queenside counterplay along the c-file while keeping the king tucked away safely.",
     "image": "images/openings/sicilian-defense.webp"
   },
   {
@@ -127,8 +127,8 @@
     "category": "Semi-Open",
     "difficulty": "Beginner",
     "moves": "1. e4 e6 2. d4 d5",
-    "summary": "Creates a sturdy pawn chain and challenges White's center with timely pawn breaks.",
-    "plan": "Undermine White's center with c5 or f6 and trade off the light-squared bishop when practical.",
+    "summary": "Builds a compact pawn chain and challenges White's center with targeted pawn breaks, leaving the light-squared bishop tighter to free.",
+    "plan": "Hit the base of White's center with c5 or f6, press on d4, and trade or activate the light-squared bishop when a good chance appears.",
     "image": "images/openings/french-defense.webp"
   },
   {
@@ -138,8 +138,8 @@
     "category": "Semi-Open",
     "difficulty": "Beginner",
     "moves": "1. e4 c6 2. d4 d5",
-    "summary": "Reliable defense that supports d5 cleanly while keeping Black's light-squared bishop outside the pawn chain.",
-    "plan": "Develop the light-squared bishop to f5 or g4, play e6, and challenge the center with c5.",
+    "summary": "Solid defense that backs up d5 with c6 and lets Black bring the light-squared bishop outside the pawn chain before playing e6.",
+    "plan": "Develop the bishop to f5 or g4, play e6 to firm up the structure, and look for c5 to challenge the center safely.",
     "image": "images/openings/caro-kann.webp"
   },
   {
@@ -149,8 +149,8 @@
     "category": "Semi-Open",
     "difficulty": "Difficult",
     "moves": "1. e4 d6 2. d4 Nf6",
-    "summary": "Allows White to build a big center first so Black can undermine it later with counter-strikes.",
-    "plan": "Fianchetto the dark-squared bishop on g7, castle early, and break with c5 or e5.",
+    "summary": "Lets White take central space early so Black can chip away at it later with piece pressure and central or flank breaks.",
+    "plan": "Fianchetto the bishop on g7, castle kingside early, and strike at White's center with c5 or e5 when well timed.",
     "image": "images/openings/pirc-defense.webp"
   },
   {
@@ -160,8 +160,8 @@
     "category": "Hypermodern",
     "difficulty": "Difficult",
     "moves": "1. d4 Nf6 2. c4 g6",
-    "summary": "Dynamic defense where Black fianchettoes on g7 and aims for a kingside pawn storm.",
-    "plan": "Castle kingside, play e5, and push pawns on the kingside while White looks for queenside play.",
+    "summary": "Dynamic g7 fianchetto setup that often leads to sharp, opposite-flank battles where timing is everything.",
+    "plan": "Castle kingside, prepare e5, and push pawns on the kingside while White looks for progress on the queenside.",
     "image": "images/openings/kings-indian.webp"
   },
   {
@@ -171,8 +171,8 @@
     "category": "Closed Game",
     "difficulty": "Intermediate",
     "moves": "1. d4 d5 2. c4 c6",
-    "summary": "Solidly supports d5 with a pawn while keeping the c8 bishop free to enter the game.",
-    "plan": "Complete minor piece development, play dxc4 or e6 when timed well, and maintain structural solidity.",
+    "summary": "Supports d5 firmly without locking in the c8 bishop, giving Black a resilient setup against 1.d4.",
+    "plan": "Finish minor piece development, decide whether to hold or capture on c4 depending on the position, and keep the structure intact.",
     "image": "images/openings/slav-defense.webp"
   },
   {
@@ -182,8 +182,8 @@
     "category": "Hypermodern",
     "difficulty": "Difficult",
     "moves": "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4",
-    "summary": "Pins White's c3 knight early to restrain e4 and create structural imbalances.",
-    "plan": "Castle quickly, challenge White's center with c5 or d5, and play on dark squares or pawn weaknesses.",
+    "summary": "Pins the c3 knight early to hold back e4 and create structural imbalances that shape the middlegame.",
+    "plan": "Castle quickly, challenge the center with c5 or d5, and play around dark squares or doubled pawns if the trade on c3 happens.",
     "image": "images/openings/nimzo-indian.webp"
   },
   {
@@ -193,8 +193,8 @@
     "category": "Semi-Open",
     "difficulty": "Beginner",
     "moves": "1. e4 d5 2. exd5 Qxd5",
-    "summary": "Directly confronts White's e4 pawn on move one and leads to clear, straightforward structures.",
-    "plan": "Retreat the queen safely to a5 or d8, develop pieces rapidly, and contest the d-file.",
+    "summary": "Meets White's e4 pawn head-on right away and leads to clear structures with straightforward plans for both sides.",
+    "plan": "Step the queen back to a5 or d8, develop knights and bishops briskly, and contest the d-file.",
     "image": "images/openings/scandinavian.webp"
   }
 ]

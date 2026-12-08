@@ -1,7 +1,7 @@
-const detailsContainer = document.querySelector("#confirmation-details");
+const detailsBox = document.querySelector("#confirmation-details");
 
-function escapeHtml(value) {
-    return value
+function cleanHtml(text) {
+    return String(text)
         .replaceAll("&", "&amp;")
         .replaceAll("<", "&lt;")
         .replaceAll(">", "&gt;")
@@ -9,15 +9,15 @@ function escapeHtml(value) {
         .replaceAll("'", "&#39;");
 }
 
-function renderConfirmation() {
-    if (!detailsContainer) {
+function showConfirmation() {
+    if (!detailsBox) {
         return;
     }
 
     const params = new URLSearchParams(window.location.search);
 
     if (!params.has("playerName") && !params.has("primaryOpening")) {
-        detailsContainer.innerHTML = `
+        detailsBox.innerHTML = `
             <div class="summary-row">
                 <dt>Notice</dt>
                 <dd>No submission data found. Please fill out the training form first so we can generate your study summary.</dd>
@@ -26,7 +26,7 @@ function renderConfirmation() {
         return;
     }
 
-    const fields = [
+    const rows = [
         { label: "Full Name", value: params.get("playerName") || "Not provided" },
         { label: "Email Address", value: params.get("playerEmail") || "Not provided" },
         { label: "Current Level", value: params.get("skillLevel") || "Not specified" },
@@ -37,16 +37,16 @@ function renderConfirmation() {
         { label: "Submitted At", value: params.get("submittedAt") || new Date().toLocaleString() }
     ];
 
-    detailsContainer.innerHTML = fields
+    detailsBox.innerHTML = rows
         .map(
-            (field) => `
+            (row) => `
                 <div class="summary-row">
-                    <dt>${field.label}</dt>
-                    <dd>${escapeHtml(field.value)}</dd>
+                    <dt>${row.label}</dt>
+                    <dd>${cleanHtml(row.value)}</dd>
                 </div>
             `
         )
         .join("");
 }
 
-renderConfirmation();
+showConfirmation();

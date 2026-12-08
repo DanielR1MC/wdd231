@@ -1,19 +1,19 @@
-import { getFavoriteIds, toggleFavoriteId } from "./storage.js";
+import { loadFavorites, toggleFavorite } from "./storage.js";
 
-const featuredContainer = document.querySelector("#featured-opening");
-const favoritesContainer = document.querySelector("#favorites-grid");
+const featuredBox = document.querySelector("#featured-opening");
+const favoritesBox = document.querySelector("#favorites-grid");
 const DATA_URL = "data/openings.json";
 
-let allOpenings = [];
+let openingsList = [];
 
-function renderFeaturedOpening(openings) {
-    if (!featuredContainer || openings.length === 0) {
+function showFeatured(openings) {
+    if (!featuredBox || openings.length === 0) {
         return;
     }
 
     const featured = openings.find((item) => item.id === "ruy-lopez") || openings[0];
 
-    featuredContainer.innerHTML = `
+    featuredBox.innerHTML = `
         <h3>${featured.name}</h3>
         <p class="featured-meta">${featured.side} &bull; ${featured.category} &bull; ${featured.difficulty}</p>
         <p class="featured-moves">${featured.moves}</p>
@@ -25,22 +25,22 @@ function renderFeaturedOpening(openings) {
     `;
 }
 
-function renderSavedFavorites() {
-    if (!favoritesContainer) {
+function showFavorites() {
+    if (!favoritesBox) {
         return;
     }
 
-    const favoriteIds = getFavoriteIds();
-    const savedOpenings = allOpenings.filter((item) => favoriteIds.includes(item.id));
+    const favIds = loadFavorites();
+    const saved = openingsList.filter((item) => favIds.includes(item.id));
 
-    if (savedOpenings.length === 0) {
-        favoritesContainer.innerHTML = `
+    if (saved.length === 0) {
+        favoritesBox.innerHTML = `
             <p class="empty-msg">You haven't saved any favorite openings yet. Visit the catalog to bookmark lines you want to review.</p>
         `;
         return;
     }
 
-    favoritesContainer.innerHTML = savedOpenings
+    favoritesBox.innerHTML = saved
         .map(
             (opening) => `
             <article class="fav-card">
@@ -56,31 +56,29 @@ function renderSavedFavorites() {
         )
         .join("");
 
-    const removeButtons = favoritesContainer.querySelectorAll(".remove-fav-btn");
-    removeButtons.forEach((button) => {
-        button.addEventListener("click", () => {
-            const targetId = button.dataset.id;
-            toggleFavoriteId(targetId);
-            renderSavedFavorites();
+    favoritesBox.querySelectorAll(".remove-fav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            toggleFavorite(btn.dataset.id);
+            showFavorites();
         });
     });
 }
 
-async function initHome() {
+async function startHome() {
     try {
-        const response = await fetch(DATA_URL);
-        if (!response.ok) {
-            throw new Error(`HTTP error: ${response.status}`);
+        const res = await fetch(DATA_URL);
+        if (!res.ok) {
+            throw new Error(`HTTP error: ${res.status}`);
         }
-        allOpenings = await response.json();
-        renderFeaturedOpening(allOpenings);
-        renderSavedFavorites();
+        openingsList = await res.json();
+        showFeatured(openingsList);
+        showFavorites();
     } catch (error) {
         console.error("Failed to load openings data:", error);
-        if (featuredContainer) {
-            featuredContainer.innerHTML = "<p>Unable to load featured opening right now.</p>";
+        if (featuredBox) {
+            featuredBox.innerHTML = "<p>Unable to load featured opening right now.</p>";
         }
     }
 }
 
-initHome();
+startHome();

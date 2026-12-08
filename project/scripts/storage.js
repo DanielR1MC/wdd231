@@ -1,34 +1,33 @@
-const FAVORITES_KEY = "knightspath_favorites";
+const STORAGE_KEY = "knightspath_favorites";
 
-export function getFavoriteIds() {
+export function loadFavorites() {
     try {
-        const raw = localStorage.getItem(FAVORITES_KEY);
-        if (!raw) {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) {
             return [];
         }
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed : [];
+        const list = JSON.parse(saved);
+        return Array.isArray(list) ? list : [];
     } catch (error) {
         console.error("Could not read favorites from localStorage:", error);
         return [];
     }
 }
 
-export function saveFavoriteIds(ids) {
+export function saveFavorites(ids) {
     try {
-        localStorage.setItem(FAVORITES_KEY, JSON.stringify(ids));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
     } catch (error) {
         console.error("Could not save favorites to localStorage:", error);
     }
 }
 
-export function toggleFavoriteId(openingId) {
-    const currentIds = getFavoriteIds();
-    const exists = currentIds.includes(openingId);
-    const updatedIds = exists
-        ? currentIds.filter((id) => id !== openingId)
-        : [...currentIds, openingId];
+export function toggleFavorite(openingId) {
+    const current = loadFavorites();
+    const updated = current.includes(openingId)
+        ? current.filter((id) => id !== openingId)
+        : [...current, openingId];
 
-    saveFavoriteIds(updatedIds);
-    return updatedIds;
+    saveFavorites(updated);
+    return updated;
 }

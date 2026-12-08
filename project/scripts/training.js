@@ -1,77 +1,76 @@
-import { getFavoriteIds } from "./storage.js";
+import { loadFavorites } from "./storage.js";
 
 const openingSelect = document.querySelector("#primary-opening");
-const repertoireList = document.querySelector("#saved-repertoire-list");
-const trainingForm = document.querySelector("#training-form");
-const submittedAtInput = document.querySelector("#submitted-at");
-
+const repertoireBox = document.querySelector("#saved-repertoire-list");
+const form = document.querySelector("#training-form");
+const timestampInput = document.querySelector("#submitted-at");
 const DATA_URL = "data/openings.json";
 
-function escapeAttr(value) {
-    return String(value)
+function cleanText(text) {
+    return String(text)
         .replaceAll("&", "&amp;")
         .replaceAll('"', "&quot;")
         .replaceAll("<", "&lt;")
         .replaceAll(">", "&gt;");
 }
 
-function populateOpeningSelect(openings, favoriteIds) {
+function fillSelectOptions(openings, favIds) {
     if (!openingSelect) {
         return;
     }
 
-    const whiteOpenings = openings.filter((item) => item.side === "White");
-    const blackOpenings = openings.filter((item) => item.side === "Black");
+    const white = openings.filter((item) => item.side === "White");
+    const black = openings.filter((item) => item.side === "Black");
 
-    const buildOptions = (list) =>
+    const toOptions = (list) =>
         list
             .map((item) => {
-                const optionValue = `${item.name} (${item.side})`;
-                return `<option value="${escapeAttr(optionValue)}">${escapeAttr(item.name)} — ${escapeAttr(item.moves)}</option>`;
+                const label = `${item.name} (${item.side})`;
+                return `<option value="${cleanText(label)}">${cleanText(item.name)} — ${cleanText(item.moves)}</option>`;
             })
             .join("");
 
     openingSelect.innerHTML = `
         <option value="" disabled selected>Choose an opening or defense</option>
         <optgroup label="White Repertoire">
-            ${buildOptions(whiteOpenings)}
+            ${toOptions(white)}
         </optgroup>
         <optgroup label="Black Repertoire">
-            ${buildOptions(blackOpenings)}
+            ${toOptions(black)}
         </optgroup>
     `;
 
-    if (favoriteIds.length > 0) {
-        const firstFavorite = openings.find((item) => item.id === favoriteIds[0]);
-        if (firstFavorite) {
-            openingSelect.value = `${firstFavorite.name} (${firstFavorite.side})`;
+    if (favIds.length > 0) {
+        const firstFav = openings.find((item) => item.id === favIds[0]);
+        if (firstFav) {
+            openingSelect.value = `${firstFav.name} (${firstFav.side})`;
         }
     }
 }
 
-function renderSavedRepertoire(openings, favoriteIds) {
-    if (!repertoireList) {
+function drawSavedRepertoire(openings, favIds) {
+    if (!repertoireBox) {
         return;
     }
 
-    const savedOpenings = openings.filter((item) => favoriteIds.includes(item.id));
+    const saved = openings.filter((item) => favIds.includes(item.id));
 
-    if (savedOpenings.length === 0) {
-        repertoireList.innerHTML = `
+    if (saved.length === 0) {
+        repertoireBox.innerHTML = `
             <p>You don't have any saved favorites yet. Bookmark lines in the catalog to see them here.</p>
         `;
         return;
     }
 
-    repertoireList.innerHTML = savedOpenings
+    repertoireBox.innerHTML = saved
         .map((item) => {
-            const optionValue = `${item.name} (${item.side})`;
+            const label = `${item.name} (${item.side})`;
             return `
                 <div class="repertoire-item">
-                    <span class="repertoire-meta">${escapeAttr(item.side)} &bull; ${escapeAttr(item.difficulty)}</span>
-                    <strong>${escapeAttr(item.name)}</strong>
-                    <span class="repertoire-moves">${escapeAttr(item.moves)}</span>
-                    <button type="button" class="select-repertoire-btn" data-value="${escapeAttr(optionValue)}">
+                    <span class="repertoire-meta">${cleanText(item.side)} &bull; ${cleanText(item.difficulty)}</span>
+                    <strong>${cleanText(item.name)}</strong>
+                    <span class="repertoire-moves">${cleanText(item.moves)}</span>
+                    <button type="button" class="select-repertoire-btn" data-value="${cleanText(label)}">
                         Use in Form
                     </button>
                 </div>
@@ -79,7 +78,7 @@ function renderSavedRepertoire(openings, favoriteIds) {
         })
         .join("");
 
-    repertoireList.querySelectorAll(".select-repertoire-btn").forEach((btn) => {
+    repertoireBox.querySelectorAll(".select-repertoire-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
             if (openingSelect) {
                 openingSelect.value = btn.dataset.value;
@@ -89,32 +88,32 @@ function renderSavedRepertoire(openings, favoriteIds) {
     });
 }
 
-async function initTrainingPage() {
-    if (trainingForm && submittedAtInput) {
-        trainingForm.addEventListener("submit", () => {
-            submittedAtInput.value = new Date().toLocaleString();
+async function startTraining() {
+    if (form && timestampInput) {
+        form.addEventListener("submit", () => {
+            timestampInput.value = new Date().toLocaleString();
         });
     }
 
     try {
-        const response = await fetch(DATA_URL);
-        if (!response.ok) {
-            throw new Error(`HTTP error: ${response.status}`);
+        const res = await fetch(DATA_URL);
+        if (!res.ok) {
+            throw new Error(`HTTP error: ${res.status}`);
         }
-        const openings = await response.json();
-        const favoriteIds = getFavoriteIds();
+        const openings = await res.json();
+        const favIds = loadFavorites();
 
-        populateOpeningSelect(openings, favoriteIds);
-        renderSavedRepertoire(openings, favoriteIds);
+        fillSelectOptions(openings, favIds);
+        drawSavedRepertoire(openings, favIds);
     } catch (error) {
         console.error("Error loading openings for training page:", error);
         if (openingSelect) {
             openingSelect.innerHTML = `<option value="Ruy Lopez (White)">Ruy Lopez (White)</option>`;
         }
-        if (repertoireList) {
-            repertoireList.innerHTML = `<p>Unable to load saved openings right now.</p>`;
+        if (repertoireBox) {
+            repertoireBox.innerHTML = `<p>Unable to load saved openings right now.</p>`;
         }
     }
 }
 
-initTrainingPage();
+startTraining();

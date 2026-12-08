@@ -1,14 +1,14 @@
-const menuButton = document.querySelector("#menu-toggle");
-const primaryNav = document.querySelector("#primary-nav");
-const yearSpan = document.querySelector("#current-year");
+const menuBtn = document.querySelector("#menu-toggle");
+const nav = document.querySelector("#primary-nav");
+const yearEl = document.querySelector("#current-year");
 
-if (menuButton && primaryNav) {
-    menuButton.addEventListener("click", () => {
-        const isOpen = primaryNav.classList.toggle("open");
-        menuButton.setAttribute("aria-expanded", String(isOpen));
+if (menuBtn && nav) {
+    menuBtn.addEventListener("click", () => {
+        const open = nav.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", String(open));
     });
 }
 
-if (yearSpan) {
-    yearSpan.textContent = String(new Date().getFullYear());
+if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
 }

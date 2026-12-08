@@ -1,130 +1,130 @@
-import { getFavoriteIds, toggleFavoriteId } from "./storage.js";
+import { loadFavorites, toggleFavorite } from "./storage.js";
 
-const gridContainer = document.querySelector("#openings-grid");
-const resultsCount = document.querySelector("#results-count");
-const sideButtons = document.querySelectorAll(".filter-btn[data-side]");
+const grid = document.querySelector("#openings-grid");
+const countLabel = document.querySelector("#results-count");
+const sideBtns = document.querySelectorAll(".filter-btn[data-side]");
 const categorySelect = document.querySelector("#category-select");
 const difficultySelect = document.querySelector("#difficulty-select");
-const searchInput = document.querySelector("#search-input");
-const resetButton = document.querySelector("#reset-filters-btn");
+const searchBox = document.querySelector("#search-input");
+const resetBtn = document.querySelector("#reset-filters-btn");
 
-const modal = document.querySelector("#opening-modal");
-const modalTitle = document.querySelector("#modal-title");
-const modalBody = document.querySelector("#modal-body");
-const closeModalButton = document.querySelector("#close-modal-btn");
+const planModal = document.querySelector("#opening-modal");
+const planTitle = document.querySelector("#modal-title");
+const planBody = document.querySelector("#modal-body");
+const closePlanBtn = document.querySelector("#close-modal-btn");
 
 const boardModal = document.querySelector("#board-modal");
-const boardModalTitle = document.querySelector("#board-modal-title");
-const boardModalImg = document.querySelector("#board-modal-img");
-const boardModalMoves = document.querySelector("#board-modal-moves");
-const closeBoardButton = document.querySelector("#close-board-btn");
+const boardTitle = document.querySelector("#board-modal-title");
+const boardImg = document.querySelector("#board-modal-img");
+const boardMoves = document.querySelector("#board-modal-moves");
+const closeBoardBtn = document.querySelector("#close-board-btn");
 
 const DATA_URL = "data/openings.json";
 
-let openingsData = [];
-let activeSide = "All";
+let openings = [];
+let currentSide = "All";
 
-function getFilteredOpenings() {
-    const selectedCategory = categorySelect ? categorySelect.value : "All";
-    const selectedDifficulty = difficultySelect ? difficultySelect.value : "All";
-    const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
+function filterOpenings() {
+    const category = categorySelect ? categorySelect.value : "All";
+    const difficulty = difficultySelect ? difficultySelect.value : "All";
+    const term = searchBox ? searchBox.value.trim().toLowerCase() : "";
 
-    return openingsData.filter((opening) => {
-        const matchesSide = activeSide === "All" || opening.side === activeSide;
-        const matchesCategory = selectedCategory === "All" || opening.category === selectedCategory;
-        const matchesDifficulty = selectedDifficulty === "All" || opening.difficulty === selectedDifficulty;
-        const matchesQuery =
-            query === "" ||
-            opening.name.toLowerCase().includes(query) ||
-            opening.moves.toLowerCase().includes(query) ||
-            opening.category.toLowerCase().includes(query) ||
-            opening.summary.toLowerCase().includes(query);
+    return openings.filter((item) => {
+        const sideOk = currentSide === "All" || item.side === currentSide;
+        const catOk = category === "All" || item.category === category;
+        const diffOk = difficulty === "All" || item.difficulty === difficulty;
+        const searchOk =
+            !term ||
+            item.name.toLowerCase().includes(term) ||
+            item.moves.toLowerCase().includes(term) ||
+            item.category.toLowerCase().includes(term) ||
+            item.summary.toLowerCase().includes(term);
 
-        return matchesSide && matchesCategory && matchesDifficulty && matchesQuery;
+        return sideOk && catOk && diffOk && searchOk;
     });
 }
 
-function updateSummary(filteredList) {
-    if (!resultsCount) {
+function updateCounter(visibleList) {
+    if (!countLabel) {
         return;
     }
 
-    const favoriteIds = getFavoriteIds();
-    const savedCount = openingsData.reduce(
-        (acc, item) => (favoriteIds.includes(item.id) ? acc + 1 : acc),
+    const favIds = loadFavorites();
+    const savedTotal = openings.reduce(
+        (acc, item) => (favIds.includes(item.id) ? acc + 1 : acc),
         0
     );
 
-    resultsCount.textContent = `Showing ${filteredList.length} of ${openingsData.length} openings (${savedCount} saved in favorites)`;
+    countLabel.textContent = `Showing ${visibleList.length} of ${openings.length} openings (${savedTotal} saved in favorites)`;
 }
 
-function openOpeningModal(openingId) {
-    const opening = openingsData.find((item) => item.id === openingId);
-    if (!opening || !modal || !modalTitle || !modalBody) {
+function openPlanDialog(id) {
+    const item = openings.find((entry) => entry.id === id);
+    if (!item || !planModal || !planTitle || !planBody) {
         return;
     }
 
-    const isSaved = getFavoriteIds().includes(opening.id);
-    modalTitle.textContent = opening.name;
+    const isSaved = loadFavorites().includes(item.id);
+    planTitle.textContent = item.name;
 
-    modalBody.innerHTML = `
-        <p class="opening-tags">${opening.side} &bull; ${opening.category} &bull; ${opening.difficulty}</p>
-        <p class="opening-moves">${opening.moves}</p>
-        <p>${opening.summary}</p>
+    planBody.innerHTML = `
+        <p class="opening-tags">${item.side} &bull; ${item.category} &bull; ${item.difficulty}</p>
+        <p class="opening-moves">${item.moves}</p>
+        <p>${item.summary}</p>
         <div class="dialog-plan-box">
             <strong>Strategic Plan:</strong>
-            <p>${opening.plan}</p>
+            <p>${item.plan}</p>
         </div>
         <div class="opening-card-actions">
-            <button type="button" class="${isSaved ? "btn-saved" : "btn-outline"} modal-fav-btn" data-id="${opening.id}">
+            <button type="button" class="${isSaved ? "btn-saved" : "btn-outline"} modal-fav-btn" data-id="${item.id}">
                 ${isSaved ? "Saved in Favorites" : "Save to Favorites"}
             </button>
         </div>
     `;
 
-    const modalFavBtn = modalBody.querySelector(".modal-fav-btn");
-    if (modalFavBtn) {
-        modalFavBtn.addEventListener("click", () => {
-            toggleFavoriteId(opening.id);
-            const nowSaved = getFavoriteIds().includes(opening.id);
-            modalFavBtn.className = `${nowSaved ? "btn-saved" : "btn-outline"} modal-fav-btn`;
-            modalFavBtn.textContent = nowSaved ? "Saved in Favorites" : "Save to Favorites";
-            renderCatalog();
+    const favBtn = planBody.querySelector(".modal-fav-btn");
+    if (favBtn) {
+        favBtn.addEventListener("click", () => {
+            toggleFavorite(item.id);
+            const savedNow = loadFavorites().includes(item.id);
+            favBtn.className = `${savedNow ? "btn-saved" : "btn-outline"} modal-fav-btn`;
+            favBtn.textContent = savedNow ? "Saved in Favorites" : "Save to Favorites";
+            drawCatalog();
         });
     }
 
-    if (typeof modal.showModal === "function") {
-        modal.showModal();
+    if (typeof planModal.showModal === "function") {
+        planModal.showModal();
     }
 }
 
-function openBoardModal(openingId) {
-    const opening = openingsData.find((item) => item.id === openingId);
-    if (!opening || !boardModal || !boardModalTitle || !boardModalImg || !boardModalMoves) {
+function openBoardDialog(id) {
+    const item = openings.find((entry) => entry.id === id);
+    if (!item || !boardModal || !boardTitle || !boardImg || !boardMoves) {
         return;
     }
 
-    boardModalTitle.textContent = opening.name;
-    boardModalImg.src = opening.image;
-    boardModalImg.alt = `${opening.name} full board position`;
-    boardModalMoves.textContent = opening.moves;
+    boardTitle.textContent = item.name;
+    boardImg.src = item.image;
+    boardImg.alt = `${item.name} full board position`;
+    boardMoves.textContent = item.moves;
 
     if (typeof boardModal.showModal === "function") {
         boardModal.showModal();
     }
 }
 
-function renderCatalog() {
-    if (!gridContainer) {
+function drawCatalog() {
+    if (!grid) {
         return;
     }
 
-    const filtered = getFilteredOpenings();
-    const favoriteIds = getFavoriteIds();
-    updateSummary(filtered);
+    const filtered = filterOpenings();
+    const favIds = loadFavorites();
+    updateCounter(filtered);
 
     if (filtered.length === 0) {
-        gridContainer.innerHTML = `
+        grid.innerHTML = `
             <div class="empty-state">
                 <p>No openings match your current filters. Try resetting or searching another term.</p>
             </div>
@@ -132,24 +132,24 @@ function renderCatalog() {
         return;
     }
 
-    gridContainer.innerHTML = filtered
-        .map((opening) => {
-            const isSaved = favoriteIds.includes(opening.id);
+    grid.innerHTML = filtered
+        .map((item) => {
+            const isSaved = favIds.includes(item.id);
             return `
                 <article class="opening-card">
                     <div class="opening-card-top">
                         <div class="card-media">
-                            <img src="${opening.image}" alt="${opening.name} chessboard setup" loading="lazy" width="400" height="400">
-                            <button type="button" class="expand-img-btn" data-id="${opening.id}">Full Board</button>
+                            <img src="${item.image}" alt="${item.name} chessboard setup" loading="lazy" width="400" height="400">
+                            <button type="button" class="expand-img-btn" data-id="${item.id}">Full Board</button>
                         </div>
-                        <p class="opening-tags">${opening.side} &bull; ${opening.category} &bull; ${opening.difficulty}</p>
-                        <h2>${opening.name}</h2>
-                        <p class="opening-moves">${opening.moves}</p>
-                        <p>${opening.summary}</p>
+                        <p class="opening-tags">${item.side} &bull; ${item.category} &bull; ${item.difficulty}</p>
+                        <h2>${item.name}</h2>
+                        <p class="opening-moves">${item.moves}</p>
+                        <p>${item.summary}</p>
                     </div>
                     <div class="opening-card-actions">
-                        <button type="button" class="btn view-plan-btn" data-id="${opening.id}">View Plan</button>
-                        <button type="button" class="${isSaved ? "btn-saved" : "btn-outline"} fav-toggle-btn" data-id="${opening.id}">
+                        <button type="button" class="btn view-plan-btn" data-id="${item.id}">View Plan</button>
+                        <button type="button" class="${isSaved ? "btn-saved" : "btn-outline"} fav-toggle-btn" data-id="${item.id}">
                             ${isSaved ? "Saved" : "Favorite"}
                         </button>
                     </div>
@@ -158,97 +158,93 @@ function renderCatalog() {
         })
         .join("");
 
-    gridContainer.querySelectorAll(".expand-img-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-            openBoardModal(btn.dataset.id);
-        });
+    grid.querySelectorAll(".expand-img-btn").forEach((btn) => {
+        btn.addEventListener("click", () => openBoardDialog(btn.dataset.id));
     });
 
-    gridContainer.querySelectorAll(".view-plan-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-            openOpeningModal(btn.dataset.id);
-        });
+    grid.querySelectorAll(".view-plan-btn").forEach((btn) => {
+        btn.addEventListener("click", () => openPlanDialog(btn.dataset.id));
     });
 
-    gridContainer.querySelectorAll(".fav-toggle-btn").forEach((btn) => {
+    grid.querySelectorAll(".fav-toggle-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-            toggleFavoriteId(btn.dataset.id);
-            renderCatalog();
+            toggleFavorite(btn.dataset.id);
+            drawCatalog();
         });
     });
 }
 
-function bindFilterEvents() {
-    sideButtons.forEach((btn) => {
+function setupFilters() {
+    sideBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
-            activeSide = btn.dataset.side || "All";
-            sideButtons.forEach((item) => item.classList.remove("active"));
+            currentSide = btn.dataset.side || "All";
+            sideBtns.forEach((b) => b.classList.remove("active"));
             btn.classList.add("active");
-            renderCatalog();
+            drawCatalog();
         });
     });
 
     if (categorySelect) {
-        categorySelect.addEventListener("change", renderCatalog);
+        categorySelect.addEventListener("change", drawCatalog);
     }
 
     if (difficultySelect) {
-        difficultySelect.addEventListener("change", renderCatalog);
+        difficultySelect.addEventListener("change", drawCatalog);
     }
 
-    if (searchInput) {
-        searchInput.addEventListener("input", renderCatalog);
+    if (searchBox) {
+        searchBox.addEventListener("input", drawCatalog);
     }
 
-    if (resetButton) {
-        resetButton.addEventListener("click", () => {
-            activeSide = "All";
-            sideButtons.forEach((btn) => {
+    if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+            currentSide = "All";
+            sideBtns.forEach((btn) => {
                 btn.classList.toggle("active", btn.dataset.side === "All");
             });
             if (categorySelect) categorySelect.value = "All";
             if (difficultySelect) difficultySelect.value = "All";
-            if (searchInput) searchInput.value = "";
-            renderCatalog();
+            if (searchBox) searchBox.value = "";
+            drawCatalog();
         });
     }
 
-    if (closeModalButton && modal) {
-        closeModalButton.addEventListener("click", () => modal.close());
-        modal.addEventListener("click", (event) => {
-            if (event.target === modal) {
-                modal.close();
+    if (closePlanBtn && planModal) {
+        closePlanBtn.addEventListener("click", () => planModal.close());
+        planModal.addEventListener("click", (e) => {
+            if (e.target === planModal) {
+                planModal.close();
             }
         });
     }
 
-    if (closeBoardButton && boardModal) {
-        closeBoardButton.addEventListener("click", () => boardModal.close());
-        boardModal.addEventListener("click", (event) => {
-            if (event.target === boardModal) {
+    if (closeBoardBtn && boardModal) {
+        closeBoardBtn.addEventListener("click", () => boardModal.close());
+        boardModal.addEventListener("click", (e) => {
+            if (e.target === boardModal) {
                 boardModal.close();
             }
         });
     }
 }
 
-async function initOpeningsPage() {
-    bindFilterEvents();
+async function startCatalog() {
+    setupFilters();
 
     try {
-        const response = await fetch(DATA_URL);
-        if (!response.ok) {
-            throw new Error(`HTTP error: ${response.status}`);
+        const res = await fetch(DATA_URL);
+        if (!res.ok) {
+            throw new Error(`HTTP error: ${res.status}`);
         }
-        openingsData = await response.json();
-        renderCatalog();
+        openings = await res.json();
+        drawCatalog();
     } catch (error) {
         console.error("Error loading openings JSON:", error);
-        if (resultsCount) {
-            resultsCount.textContent = "Error loading openings.";
+        if (countLabel) {
+            countLabel.textContent = "Error loading openings.";
         }
-        if (gridContainer) {
-            gridContainer.innerHTML = `
+        if (grid) {
+            grid.innerHTML = `
                 <div class="empty-state">
                     <p>Could not load openings right now. Please check your connection or local server and try again.</p>
                 </div>
@@ -257,4 +253,4 @@ async function initOpeningsPage() {
     }
 }
 
-initOpeningsPage();
+startCatalog();
