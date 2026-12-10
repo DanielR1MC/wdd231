@@ -1,0 +1,76 @@
+{
+  "places": [
+    {
+      "id": "plaza-bolivar-el-tigre",
+      "title": "Plaza Bolívar de El Tigre",
+      "image": "images/plaza-bolivar.webp",
+      "alt": "Plaza Bolívar de El Tigre walkways, trees, and civic monument",
+      "address": "Calle Bolívar con Avenida Francisco de Miranda, El Tigre",
+      "description": "Historic civic square at the heart of downtown El Tigre, surrounded by local shops, banks, and community gathering spaces.",
+      "learnMore": "A central landmark for civic events, cultural gatherings, and local commerce in the city center."
+    },
+    {
+      "id": "avenida-francisco-de-miranda",
+      "title": "Avenida Francisco de Miranda Commercial Corridor",
+      "image": "images/avenida-francisco.webp",
+      "alt": "Avenida Francisco de Miranda commercial avenue and businesses in El Tigre",
+      "address": "Av. Francisco de Miranda, Sector Centro, El Tigre",
+      "description": "Main commercial avenue connecting retail stores, offices, pharmacies, and service businesses across the city.",
+      "learnMore": "One of the busiest business arteries supporting daily trade and local entrepreneurs."
+    },
+    {
+      "id": "mercado-municipal-el-tigre",
+      "title": "Mercado Municipal de El Tigre",
+      "image": "images/mercado.webp",
+      "alt": "Mercado Municipal de El Tigre fresh produce and local vendor stalls",
+      "address": "Av. España con Calle 4 Sur, El Tigre",
+      "description": "Traditional municipal market offering fresh regional produce, meats, baked goods, and locally sourced staples.",
+      "learnMore": "Connects agricultural producers from Mesa de Guanipa directly with local families and restaurants."
+    },
+    {
+      "id": "parque-la-bandera",
+      "title": "Parque La Bandera",
+      "image": "images/la-bandera.webp",
+      "alt": "Parque La Bandera green areas and outdoor walking paths in El Tigre",
+      "address": "Av. Jesús Subero, El Tigre, Anzoátegui",
+      "description": "Popular recreational park with open green spaces, shaded paths, and family areas for afternoon walks and community sports.",
+      "learnMore": "A favorite weekend spot for outdoor fitness, youth activities, and local community fairs."
+    },
+    {
+      "id": "centro-cultural-espanol",
+      "title": "Centro Cultural Español Cervantes",
+      "image": "images/centro-cultura-cervantes.webp",
+      "alt": "Centro Cultural Español Cervantes social and event facilities in El Tigre",
+      "address": "Av. Peñalver, El Tigre, Anzoátegui",
+      "description": "Well-known social, sports, and cultural club hosting business conferences, family events, and regional celebrations.",
+      "learnMore": "Frequently serves as a venue for Chamber networking events, workshops, and community banquets."
+    },
+    {
+      "id": "san-remo-mall",
+      "title": "Centro Comercial San Remo Mall",
+      "image": "images/sanremo-mall.webp",
+      "alt": "Centro Comercial San Remo Mall modern shopping center and dining area in El Tigre",
+      "address": "Av. Jesús Subero, El Tigre, Anzoátegui",
+      "description": "Modern shopping and entertainment center featuring retail stores, restaurants, cafes, and family leisure spaces.",
+      "learnMore": "A popular commercial hub for local retailers, dining, and weekend family visits."
+    },
+    {
+      "id": "paseo-de-la-virgen",
+      "title": "Paseo de la Virgen del Valle",
+      "image": "images/virgen-del-valle.webp",
+      "alt": "Paseo de la Virgen del Valle monument and landscaped promenade in El Tigre",
+      "address": "Av. Rotaria, El Tigre, Anzoátegui",
+      "description": "Iconic monument and landscaped avenue celebrating local devotion and regional heritage in southern Anzoátegui.",
+      "learnMore": "Hosts annual September festivities that bring visitors, artisans, and local vendors together."
+    },
+    {
+      "id": "biblioteca-publica-alfredo-armas-alfonzo",
+      "title": "Biblioteca Pública Alfredo Armas Alfonzo",
+      "image": "images/biblioteca-publica.webp",
+      "alt": "Biblioteca Pública Alfredo Armas Alfonzo reading rooms and entrance",
+      "address": "Calle 2 Norte con Carrera 3, El Tigre",
+      "description": "Community library and cultural learning space providing reading rooms, student workshops, and local literary events.",
+      "learnMore": "Supports education, youth programs, and civic literacy across the Simón Rodríguez municipality."
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover - Chamber of Commerce</title>
+    <meta name="description" content="Discover local highlights, community spaces, business districts, and attractions around the Chamber of Commerce.">
+    <meta name="author" content="Daniel Reyes">
+    <meta property="og:title" content="Discover the Community - Chamber of Commerce">
+    <meta property="og:description" content="Explore eight local places, business hubs, and community spots around the Chamber of Commerce.">
+    <meta property="og:image" content="https://DanielR1MC.github.io/wdd231/chamber/images/hero.webp">
+    <meta property="og:url" content="https://DanielR1MC.github.io/wdd231/chamber/discover.html">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="images/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/discover.css">
+    <script src="scripts/chamber.js" defer></script>
+    <script src="scripts/discover.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="brand-container">
+            <img src="images/logo.svg" alt="" class="site-logo" width="48" height="48">
+            <span class="site-title">Chamber of Commerce</span>
+        </div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu">&#9776;</button>
+        <nav class="nav-container">
+            <ul class="nav-list" id="navList">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="discover.html" class="active">Discover</a></li>
+                <li><a href="directory.html">Directory</a></li>
+                <li><a href="join.html">Join</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <h1>Discover Our Area</h1>
+
+        <aside id="visitBanner" class="visit-banner" aria-live="polite"></aside>
+
+        <section class="discover-grid" id="discoverContainer" aria-label="Points of interest"></section>
+
+        <dialog id="discoverModal" class="info-modal" aria-labelledby="discoverModalTitle">
+            <h2 id="discoverModalTitle">Place Details</h2>
+            <p id="discoverModalAddress"></p>
+            <p id="discoverModalDescription"></p>
+            <button type="button" id="closeDiscoverModal" class="close-modal-btn">Close</button>
+        </dialog>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-info">
+            <p><strong>El Tigre Chamber of Commerce</strong></p>
+            <p>Av. Francisco de Miranda, El Tigre, Anzoátegui, Venezuela</p>
+            <p><a href="mailto:info@eltigrechamber.org">info@eltigrechamber.org</a></p>
+            <p>+58 (283) 241-0000</p>
+        </div>
+        <div class="footer-meta">
+            <p>&copy; <span id="currentYear"></span> Daniel Reyes | WDD 231</p>
+            <p id="lastModified"></p>
+        </div>
+    </footer>
+</body>
+</html>
