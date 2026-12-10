@@ -17,7 +17,7 @@ function showVisitStatus() {
 
     const now = Date.now();
     const lastSaved = Number(localStorage.getItem(VISIT_STORAGE_KEY));
-    let text = "Welcome! Let us know if you have any questions.";
+    let text = "Welcome, Let us know if you have any questions.";
 
     if (lastSaved && !Number.isNaN(lastSaved)) {
         const daysSince = Math.floor((now - lastSaved) / DAY_MS);
